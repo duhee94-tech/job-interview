@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>의사화면</title>
+
+  <!-- CSS 연결: doctor.css -->
+  <link rel="stylesheet" href="doctor.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- 배경화면 -->
+    <img src="images/배경3.png" alt="배경화면" />
+
+    <!-- 뒤로가기 버튼 -->
+    <a href="choice.html">
+      <img src="images/뒤로가기버튼.png" alt="뒤로가기" />
+    </a>
+
+    <!-- Flex1 -->
+    <div class="flex1">
+      <!-- 왼쪽: 의사 이미지 -->
+      <div class="left">
+        <!-- 이미지 파일 이름 바꾸기: 가수 -> 의사 -->
+        <img src="images/의사2.png" alt="의사 이미지" />
+      </div>
+
+      <!-- 오른쪽: 말풍선 -->
+      <div class="right">
+        <!-- 최초 말풍선 문구: 의사 소개로 변경 -->
+        <p>의사는 아픈 사람을 진료하고 치료해서 건강을 지켜주는 직업입니다.</p>
+      </div>
+    </div>
+
+    <!-- Flex2: 질문 버튼 4개 -->
+    <div class="flex2">
+      <img src="images/질문1.png" alt="질문 버튼 1" />
+      <img src="images/질문2.png" alt="질문 버튼 2" />
+      <img src="images/질문3.png" alt="질문 버튼 3" />
+      <img src="images/질문4.png" alt="질문 버튼 4" />
+    </div>
+  </div>
+
+  <script>
+    // 말풍선 문구 바꾸기 대상
+    const bubbleText = document.querySelector(".flex1 .right p");
+    const questionButtons = document.querySelectorAll(".flex2 img");
+
+    // 질문1~4 답변: 의사 내용 (70~100자, 2문장, 쉬운 문장)
+    const answers = [
+      "의사가 되려면 공부와 실습을 열심히 하고 환자를 이해하는 마음이 필요해요. 병원에서 경험을 쌓으며 진료 방법을 배워요.",
+      "환자가 아픈 곳이 좋아지고 웃는 모습을 볼 때 가장 뿌듯해요. 고맙다고 말해 주면 더 힘이 나요.",
+      "의사는 질병을 빨리 발견하고 치료해서 사람들이 건강하게 살도록 도와줘요. 예방 교육을 통해 병이 퍼지는 것도 막아요.",
+      "의사는 차분하게 듣고 정확히 판단하는 집중력이 중요해요. 위급할 때도 침착하게 행동하는 책임감이 필요해요."
+    ];
+
+    questionButtons.forEach((btn, index) => {
+      btn.style.cursor = "pointer";
+      btn.addEventListener("click", () => {
+        bubbleText.textContent = answers[index] || "";
+      });
+    });
+  </script>
+</body>
+</html>

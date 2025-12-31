@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>소방관화면</title>
+  <!-- 1) CSS 연결: firefighter.css -->
+  <link rel="stylesheet" href="firefighter.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- 배경화면 -->
+    <img src="images/배경3.png" alt="배경화면" />
+
+    <!-- 뒤로가기 버튼 (클릭 시 choice.html 이동) -->
+    <a href="choice.html">
+      <img src="images/뒤로가기버튼.png" alt="뒤로가기" />
+    </a>
+
+    <!-- Flex1 -->
+    <div class="flex1">
+      <!-- 왼쪽: 소방관 이미지 -->
+      <div class="left">
+        <!-- 2) 이미지 파일 이름 바꾸기: 가수 -> 소방관 -->
+        <img src="images/소방관2.png" alt="소방관 이미지" />
+      </div>
+
+      <!-- 오른쪽: 말풍선 -->
+      <div class="right">
+        <!-- 3) 최초 말풍선 문구: 소방관 소개로 변경 -->
+        <p>소방관은 화재를 끄고 사람들을 안전하게 도와주는 직업입니다.</p>
+      </div>
+    </div>
+
+    <!-- Flex2: 질문 버튼 4개 -->
+    <div class="flex2">
+      <img src="images/질문1.png" alt="질문 버튼 1" />
+      <img src="images/질문2.png" alt="질문 버튼 2" />
+      <img src="images/질문3.png" alt="질문 버튼 3" />
+      <img src="images/질문4.png" alt="질문 버튼 4" />
+    </div>
+  </div>
+
+  <script>
+    // 말풍선 문구 바꾸기 대상
+    const bubbleText = document.querySelector(".flex1 .right p");
+
+    // 질문 버튼들(이미지 4개)
+    const questionButtons = document.querySelectorAll(".flex2 img");
+
+    // 4) 답변: 질문1~4를 소방관 내용으로 변경 (70~100자, 2문장, 쉬운 문장)
+    const answers = [
+      "소방관이 되려면 체력을 기르고 안전 규칙을 꼭 배워야 해요. 훈련을 통해 불끄기와 구조 방법을 차근차근 익혀요.",
+      "사람을 안전하게 구하고 가족이 안심하는 모습을 볼 때 가장 뿌듯해요. 모두가 고맙다고 말해 주면 힘이 더 나요.",
+      "소방관은 불과 사고로부터 사람들을 지켜서 마을을 더 안전하게 만들어요. 위험한 순간에 빠르게 도와 큰 피해를 줄여요.",
+      "소방관은 무서운 상황에서도 침착하게 행동하는 용기가 필요해요. 팀원과 협력하고 서로 믿는 마음도 아주 중요해요."
+    ];
+
+    // 버튼처럼 보이게 커서 변경 + 클릭 시 문구 변경
+    questionButtons.forEach((btn, index) => {
+      btn.style.cursor = "pointer";
+      btn.addEventListener("click", () => {
+        bubbleText.textContent = answers[index] || "";
+      });
+    });
+  </script>
+</body>
+</html>

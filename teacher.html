@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>선생님화면</title>
+
+  <!-- CSS 연결 : teacher.css -->
+  <link rel="stylesheet" href="teacher.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- 배경화면 -->
+    <img src="images/배경3.png" alt="배경화면" />
+
+    <!-- 뒤로가기 버튼 -->
+    <a href="choice.html">
+      <img src="images/뒤로가기버튼.png" alt="뒤로가기" />
+    </a>
+
+    <!-- 인물 + 말풍선 -->
+    <div class="flex1">
+      <!-- 왼쪽 : 선생님 이미지 -->
+      <div class="left">
+        <img src="images/교사2.png" alt="선생님 이미지" />
+      </div>
+
+      <!-- 오른쪽 : 말풍선 -->
+      <div class="right">
+        <!-- 최초 말풍선 문구 -->
+        <p>선생님은 학생들이 배우고 성장하도록 도와주는 중요한 직업입니다.</p>
+      </div>
+    </div>
+
+    <!-- 질문 버튼 -->
+    <div class="flex2">
+      <img src="images/질문1.png" alt="질문 버튼 1" />
+      <img src="images/질문2.png" alt="질문 버튼 2" />
+      <img src="images/질문3.png" alt="질문 버튼 3" />
+      <img src="images/질문4.png" alt="질문 버튼 4" />
+    </div>
+  </div>
+
+  <script>
+    const bubbleText = document.querySelector(".flex1 .right p");
+    const questionButtons = document.querySelectorAll(".flex2 img");
+
+    // 질문1~4 답변 : 선생님 내용 (2문장, 쉬운 문장)
+    const answers = [
+      "선생님이 되려면 가르치는 과목을 열심히 공부하고 자격 시험을 준비해요. 학생을 이해하고 설명하는 연습도 많이 해요.",
+      "학생이 문제를 이해하고 스스로 해냈을 때 가장 기뻐요. 성장하는 모습을 보며 큰 보람을 느껴요.",
+      "선생님은 지식뿐 아니라 바른 생활과 예절도 알려줘요. 아이들이 꿈을 찾고 자신감을 가지도록 도와줘요.",
+      "선생님은 인내심과 책임감이 꼭 필요해요. 학생 한 명 한 명을 존중하는 따뜻한 마음도 중요해요."
+    ];
+
+    questionButtons.forEach((btn, index) => {
+      btn.style.cursor = "pointer";
+      btn.addEventListener("click", () => {
+        bubbleText.textContent = answers[index];
+      });
+    });
+  </script>
+</body>
+</html>

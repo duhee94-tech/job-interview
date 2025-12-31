@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>경찰관화면</title>
+
+  <!-- CSS 연결 : police.css -->
+  <link rel="stylesheet" href="police.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- 배경화면 -->
+    <img src="images/배경3.png" alt="배경화면" />
+
+    <!-- 뒤로가기 버튼 -->
+    <a href="choice.html">
+      <img src="images/뒤로가기버튼.png" alt="뒤로가기" />
+    </a>
+
+    <!-- 인물 + 말풍선 -->
+    <div class="flex1">
+      <!-- 왼쪽 : 경찰관 이미지 -->
+      <div class="left">
+        <img src="images/경찰관2.png" alt="경찰관 이미지" />
+      </div>
+
+      <!-- 오른쪽 : 말풍선 -->
+      <div class="right">
+        <!-- 최초 말풍선 문구 -->
+        <p>경찰관은 사람들의 안전을 지키고 질서를 유지하는 직업입니다.</p>
+      </div>
+    </div>
+
+    <!-- 질문 버튼 -->
+    <div class="flex2">
+      <img src="images/질문1.png" alt="질문 버튼 1" />
+      <img src="images/질문2.png" alt="질문 버튼 2" />
+      <img src="images/질문3.png" alt="질문 버튼 3" />
+      <img src="images/질문4.png" alt="질문 버튼 4" />
+    </div>
+  </div>
+
+  <script>
+    const bubbleText = document.querySelector(".flex1 .right p");
+    const questionButtons = document.querySelectorAll(".flex2 img");
+
+    // 질문1~4 답변 : 경찰관 내용 (2문장, 쉬운 문장)
+    const answers = [
+      "경찰관이 되려면 체력과 규칙을 잘 지키는 태도가 필요해요. 교육과 훈련을 통해 법과 안전 방법을 배워요.",
+      "사람들이 안심하고 생활하는 모습을 볼 때 가장 보람을 느껴요. 도움을 주고 고맙다는 말을 들으면 힘이 나요.",
+      "경찰관은 범죄를 예방하고 사고가 나면 빠르게 도와줘요. 사회가 안전하게 유지되도록 중요한 역할을 해요.",
+      "경찰관은 용기와 책임감이 꼭 필요해요. 위급한 상황에서도 침착하게 판단하는 능력이 중요해요."
+    ];
+
+    questionButtons.forEach((btn, index) => {
+      btn.style.cursor = "pointer";
+      btn.addEventListener("click", () => {
+        bubbleText.textContent = answers[index];
+      });
+    });
+  </script>
+</body>
+</html>

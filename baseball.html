@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>야구선수화면</title>
+
+  <!-- CSS 연결 : baseball.css -->
+  <link rel="stylesheet" href="baseball.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- 배경화면 -->
+    <img src="images/배경3.png" alt="배경화면" />
+
+    <!-- 뒤로가기 버튼 -->
+    <a href="choice.html">
+      <img src="images/뒤로가기버튼.png" alt="뒤로가기" />
+    </a>
+
+    <!-- 인물 + 말풍선 -->
+    <div class="flex1">
+      <!-- 왼쪽 : 야구선수 이미지 -->
+      <div class="left">
+        <img src="images/야구선수2.png" alt="야구선수 이미지" />
+      </div>
+
+      <!-- 오른쪽 : 말풍선 -->
+      <div class="right">
+        <!-- 최초 말풍선 문구 -->
+        <p>야구선수는 팀과 함께 경기하며 팬들에게 즐거움을 주는 직업입니다.</p>
+      </div>
+    </div>
+
+    <!-- 질문 버튼 -->
+    <div class="flex2">
+      <img src="images/질문1.png" alt="질문 버튼 1" />
+      <img src="images/질문2.png" alt="질문 버튼 2" />
+      <img src="images/질문3.png" alt="질문 버튼 3" />
+      <img src="images/질문4.png" alt="질문 버튼 4" />
+    </div>
+  </div>
+
+  <script>
+    const bubbleText = document.querySelector(".flex1 .right p");
+    const questionButtons = document.querySelectorAll(".flex2 img");
+
+    // 질문1~4 답변 : 야구선수 내용 (2문장, 쉬운 문장)
+    const answers = [
+      "야구선수가 되려면 어릴 때부터 꾸준히 연습하고 체력을 길러요. 학교나 팀에서 훈련하며 기술을 배워요.",
+      "경기에서 좋은 플레이를 하고 팀이 이길 때 가장 기뻐요. 관중의 응원을 들으면 힘이 더 나요.",
+      "야구선수는 스포츠를 통해 사람들에게 즐거움과 감동을 줘요. 팀워크와 도전 정신의 중요함을 알려줘요.",
+      "야구선수는 포기하지 않는 끈기와 집중력이 필요해요. 팀원과 협력하는 마음도 아주 중요해요."
+    ];
+
+    questionButtons.forEach((btn, index) => {
+      btn.style.cursor = "pointer";
+      btn.addEventListener("click", () => {
+        bubbleText.textContent = answers[index];
+      });
+    });
+  </script>
+</body>
+</html>
